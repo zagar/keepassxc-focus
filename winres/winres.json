@@ -1,0 +1,24 @@
+{
+  "RT_VERSION": {
+    "#1": {
+      "0000": {
+        "fixed": {
+          "file_version": "0.1.0.0",
+          "product_version": "0.1.0.0"
+        },
+        "info": {
+          "0409": {
+            "CompanyName": "Useful Utilities, LLC",
+            "FileDescription": "KeePassXC Focus",
+            "FileVersion": "",
+            "InternalName": "keepassxc-focus",
+            "LegalCopyright": "Useful Utilities, LLC. Released under CC0 1.0 (public domain dedication)",
+            "OriginalFilename": "keepassxc-focus.exe",
+            "ProductName": "KeePassXC Focus",
+            "ProductVersion": ""
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write   # needed to create the release and upload assets
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out (full history and tags)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build.cmd uses `git describe --tags`
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build
+        shell: cmd
+        run: call build.cmd
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $name = "keepassxc-focus-${{ github.ref_name }}-windows-amd64"
+          New-Item -ItemType Directory -Path $name | Out-Null
+          Copy-Item keepassxc-focus.exe, LICENSE, README.md, THIRD_PARTY_NOTICES.md -Destination $name
+          Compress-Archive -Path $name -DestinationPath "$name.zip"
+          $hash = (Get-FileHash "$name.zip" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name.zip" | Out-File "$name.zip.sha256" -Encoding ascii
+          "ASSET=$name.zip" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" "$env:ASSET" "$env:ASSET.sha256" `
+            --title "${{ github.ref_name }}" --generate-notes
