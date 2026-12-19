@@ -1,11 +1,17 @@
 # KeePassXC Focus
 
-A small Windows tray app that watches for the KeePassXC unlock dialog and
+KeePassXC 2.8.0 introduced a regression on Windows which caused the
+unlock window to remain hidden behind browsers when you need to unlock.
+
+This small Windows tray app watches for the KeePassXC unlock dialog and
 forces it to the front with keyboard focus, so you can type your password
 immediately instead of hunting for the window.
 
 It looks for a visible top-level window whose title contains
+
 **`Unlock Database - KeePassXC`**.
+
+and brings it forward.
 
 > **Disclaimer:** KeePassXC Focus is an independent project. It is not
 > affiliated with, endorsed by, or sponsored by the KeePassXC project or its
@@ -14,10 +20,10 @@ It looks for a visible top-level window whose title contains
 
 ## Installation
 
-To install, place the keepassxc-focus.exe program somewhere permanent on your
-system and then double-click to launch. You will be asked if you want to install
-it to start when you log in to Windows and to start it now. Choose Yes and it's
-all set.
+To install, download the latest release version, expand the zip, place the
+keepassxc-focus.exe program somewhere permanent on your system and then
+double-click to launch. You will be asked if you want to have it start
+when you log in to Windows and launch it now. Choose Yes and it's all set.
 
 The login entry stores the exe's full path. If you move or rename the file
 later, starting at login will silently stop working. Run the exe again from its
@@ -136,16 +142,16 @@ company, copyright or description shown in file properties, edit
 
 ## Files
 
-| File                                | Purpose                                                   |
-| ----------------------------------- | --------------------------------------------------------- |
-| `main.go`                           | The whole program.                                        |
-| `go.mod`, `go.sum`                  | Go module, dependencies and checksums (`systray`, `pflag`, `x/sys`). |
-| `build.cmd`                         | Build script described above.                             |
-| `winres/winres.json`                | Static Windows resource metadata.                         |
-| `.github/workflows/release.yml`     | GitHub Actions workflow that builds and publishes a release when a `v*` tag is pushed. |
-| `LICENSE`                           | CC0 1.0 Universal license text.                           |
-| `THIRD_PARTY_NOTICES.md`            | Licenses of the third-party code included in the program. |
-| `README.md`                         | This file.                                                |
+| File                            | Purpose                                                                                |
+| ------------------------------- | -------------------------------------------------------------------------------------- |
+| `main.go`                       | The whole program.                                                                     |
+| `go.mod`, `go.sum`              | Go module, dependencies and checksums (`systray`, `pflag`, `x/sys`).                   |
+| `build.cmd`                     | Build script described above.                                                          |
+| `winres/winres.json`            | Static Windows resource metadata.                                                      |
+| `.github/workflows/release.yml` | GitHub Actions workflow that builds and publishes a release when a `v*` tag is pushed. |
+| `LICENSE`                       | CC0 1.0 Universal license text.                                                        |
+| `THIRD_PARTY_NOTICES.md`        | Licenses of the third-party code included in the program.                              |
+| `README.md`                     | This file.                                                                             |
 
 ## Limitations
 
